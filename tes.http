@@ -27,8 +27,8 @@ Content-Type: application/json
 {
   "password": "securepass",
   "nisn": "9876543210",
-  "fullName": "Jane Doe",
-  "className": "10B"
+  "fullName": "Aaron Arcadia",
+  "className": "XI RPL 5"
 }
 
 ### 4. Registrasi Admin
@@ -36,7 +36,17 @@ POST http://localhost:3000/api/admin/setup-admin
 Content-Type: application/json
 
 {
+  "email": "firstandonlyadmin@gmail.com",
   "password": "adminadmin",
-  "fullName": "Aaron Arcadia Admin",
+  "fullName": "Aaron Arcadia Admin"
 }
 
+### 5. Registrasi Librarian
+POST http://localhost:3000/api/admin/register-librarian
+Content-Type: application/json
+
+{
+  "email": "firstlibraian@gmail.com",
+  "password": "adminadmin",
+  "fullName": "Aaron Arcadia Librarian"
+}

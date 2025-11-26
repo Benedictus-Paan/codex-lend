@@ -8,7 +8,7 @@ export async function POST(req: Request) {
     // trying to fetch data as body (await so that the it wait till the data fetched then run the other code)  
     const body = await req.json();
 
-    const fullName = body.fullname?.trim();
+    const fullName = body.fullName?.trim();
     const email = body.email?.trim();
     const password = body.password?.trim();
 

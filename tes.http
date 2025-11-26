@@ -1,0 +1,42 @@
+### 1. Error karena field kosong
+POST http://localhost:3000/api/register
+Content-Type: application/json
+
+{
+  "password": "",
+  "nisn": "",
+  "fullName": "",
+  "className": ""
+}
+
+### 2. Error karena username sudah ada
+POST http://localhost:3000/api/register
+Content-Type: application/json
+
+{
+  "password": "123456",
+  "nisn": "1234567890",
+  "fullName": "John Doe",
+  "className": "10A"
+}
+
+### 3. Registrasi sukses
+POST http://localhost:3000/api/register
+Content-Type: application/json
+
+{
+  "password": "securepass",
+  "nisn": "9876543210",
+  "fullName": "Jane Doe",
+  "className": "10B"
+}
+
+### 4. Registrasi Admin
+POST http://localhost:3000/api/admin/setup-admin
+Content-Type: application/json
+
+{
+  "password": "adminadmin",
+  "fullName": "Aaron Arcadia Admin",
+}
+

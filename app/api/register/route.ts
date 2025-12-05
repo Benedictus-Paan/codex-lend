@@ -2,19 +2,18 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcrypt";
 
-
 export async function POST(req: Request) {
   try {
-    // fetch data from the register page
-    const body = await req.json()
+    const body = await req.json();
 
-    // add trim + declare body.json
+    // Trim semua input
     const email = body.email?.trim();
     const fullName = body.fullName?.trim();
     const nisn = body.nisn?.trim();
     const className = body.className?.trim();
     const password = body.password?.trim();
-    
+
+    // Pastikan semua field wajib terisi
     if (!fullName || !nisn || !className || !password) {
       return NextResponse.json(
         { error: "Missing required fields" },
@@ -22,7 +21,7 @@ export async function POST(req: Request) {
       );
     }
 
-    // check existing email, email found = allready used
+    // Cek email (jika email diisi)
     if (email) {
       const emailExists = await prisma.user.findUnique({
         where: { email },
@@ -35,7 +34,7 @@ export async function POST(req: Request) {
       }
     }
 
-    // check existing nisn, nisn found = allready registered
+    // Cek nisn harus unik
     const nisnExists = await prisma.student.findUnique({
       where: { nisn },
     });
@@ -48,14 +47,16 @@ export async function POST(req: Request) {
 
     const hashed = await bcrypt.hash(password, 10);
 
-    // Create user + student
+    // roleId = 3 (STUDENT)
     const user = await prisma.user.create({
       data: {
-        email: email || null, // nullable because email was optional
-        password: hashed,     // pass but have been hashed by bcrypt
-        role: "STUDENT",      // fixed role so that this register can't resulting other role 
-        student: {      
-          create: {           // now adding to student table (child)
+        email: email || null, // email opsional
+        password: hashed,     // simpan password hashed
+        role: {
+          connect: { id: 3 }, // assign role STUDENT
+        },
+        student: {
+          create: {
             fullName,
             nisn,
             class: className,
@@ -64,12 +65,10 @@ export async function POST(req: Request) {
       },
     });
 
-    // success response
     return NextResponse.json(
       { message: "Student registered", userId: user.id },
       { status: 201 }
     );
-    // error response (can be caused of server eror or just logic eror)
   } catch (error) {
     console.error(error);
     return NextResponse.json({ error: "Server error" }, { status: 500 });

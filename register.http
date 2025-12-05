@@ -1,0 +1,74 @@
+### ============================================
+### ADMIN REGISTRATIONS (2 Users)
+### ============================================
+
+### Register Admin 1
+POST http://localhost:3000/api/admin/setup-admin
+Content-Type: application/json
+
+{
+  "fullName": "Admin Utama",
+  "email": "admin.utama@school.edu",
+  "password": "Admin@2024"
+}
+
+### Register Admin 2
+POST http://localhost:3000/api/admin/setup-admin
+Content-Type: application/json
+
+{
+  "fullName": "Admin Backup",
+  "email": "admin.backup@school.edu",
+  "password": "Backup@2024"
+}
+
+### ============================================
+### LIBRARIAN REGISTRATIONS (2 Users)
+### ============================================
+
+### Register Librarian 1
+POST http://localhost:3000/api/admin/register-librarian
+Content-Type: application/json
+
+{
+  "fullName": "Petugas Perpustakaan",
+  "email": "librarian.main@school.edu",
+  "password": "Library@123"
+}
+
+### Register Librarian 2
+POST http://localhost:3000/api/admin/register-librarian
+Content-Type: application/json
+
+{
+  "fullName": "Asisten Perpustakaan",
+  "email": "librarian.assistant@school.edu",
+  "password": "Asisten@456"
+}
+
+### ============================================
+### STUDENT REGISTRATIONS (2 Users)
+### ============================================
+
+### Register Student 1 - Dengan Email
+POST http://localhost:3000/api/register
+Content-Type: application/json
+
+{
+  "fullName": "Budi Santoso",
+  "email": "budi.santoso@student.school.edu",
+  "nisn": "202410001",
+  "className": "12 IPA 1",
+  "password": "Student@123"
+}
+
+### Register Student 2 - Tanpa Email
+POST http://localhost:3000/api/register
+Content-Type: application/json
+
+{
+  "fullName": "Siti Rahayu",
+  "nisn": "202410002",
+  "className": "12 IPS 1",
+  "password": "Student@456"
+}

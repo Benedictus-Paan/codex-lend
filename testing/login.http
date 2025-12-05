@@ -1,0 +1,47 @@
+### ================================
+### TEST ENDPOINT NEXTAUTH
+### ================================
+
+### 1. Cek apakah NextAuth berjalan
+GET http://localhost:3000/api/auth/providers
+
+### 2. Cek session (sebelum login)
+GET http://localhost:3000/api/auth/session
+
+### ================================
+### TEST LOGIN - PAKAI INI!
+### ================================
+
+###  Get CSRF Token
+GET http://localhost:3000/api/auth/csrf
+
+### 3. Login Admin dengan Email (ENDPOINT BENAR)
+POST http://localhost:3000/api/auth/signin/credentials
+Content-Type: application/json
+
+{
+  "identifier": "admin.utama@school.edu",
+  "password": "Admin@2024",
+  "redirect": false,
+  "csrfToken": "4a2070807f31b690ee3e940939eeb0d4ffa79d19df9a004fab8dc58ceb78fac0"
+}
+
+### 4. Login Student dengan NISN
+POST http://localhost:3000/api/auth/signin/credentials
+Content-Type: application/json
+
+{
+  "identifier": "202410002",
+  "password": "Student@456",
+  "redirect": false
+}
+
+### 5. Login Student dengan Email
+POST http://localhost:3000/api/auth/signin/credentials
+Content-Type: application/json
+
+{
+  "identifier": "budi.santoso@student.school.edu",
+  "password": "Student@123",
+  "redirect": false
+}

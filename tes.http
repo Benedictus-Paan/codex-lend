@@ -27,7 +27,7 @@ Content-Type: application/json
 {
   "password": "securepass",
   "nisn": "9876543210",
-  "fullName": "Aaron Arcadia",
+  "fullName": "Matthew Meliodas",
   "className": "XI RPL 5"
 }
 
